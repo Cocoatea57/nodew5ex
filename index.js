@@ -26,6 +26,14 @@ app.post('/user', async (req,res) => {
     }
 })
 
+app.get('/user', async(req,res) =>{
+    try {
+        const getUsers = await User.find()
+        res.status(200).json({message:'user', getUsers})
+    } catch (error) {
+        res.status(401).json({message:'failed fetch data'})
+    }
+})
 
 
 app.listen(5000, ()=>{
